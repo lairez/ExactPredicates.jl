@@ -225,8 +225,7 @@ end
 
 @testset "Aqua" begin
     using Aqua
-    Aqua.test_all(ExactPredicates; ambiguities=false, project_extras=false)
-    Aqua.test_ambiguities(ExactPredicates) # don't pick up Base and Core
+    Aqua.test_all(ExactPredicates; project_extras=false)
 end
 
 @testset "Throwing for invalid precision" begin
