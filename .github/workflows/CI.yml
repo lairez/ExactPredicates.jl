@@ -18,9 +18,9 @@ jobs:
       fail-fast: false
       matrix:
         version:
-          - '1'
           - '1.8'
-          - '1.9'
+          - 'lts'
+          - '1'
           - 'nightly'
         os:
           - ubuntu-latest
@@ -28,16 +28,16 @@ jobs:
           - x64
     steps:
       - name: Checkout repository for access
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Setup Julia
-        uses: julia-actions/setup-julia@v1
+        uses: julia-actions/setup-julia@v3
         with:
           version: ${{ matrix.version }}
           arch: ${{ matrix.arch }}
 
       - name: Cache artifacts, etc.
-        uses: julia-actions/cache@v1
+        uses: julia-actions/cache@v3
 
       - name: Build the package
         uses: julia-actions/julia-buildpkg@v1
