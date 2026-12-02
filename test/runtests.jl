@@ -7,6 +7,13 @@ import Base: complex
 
 import ExactPredicates: incircle_dbg, orient_dbg
 
+@testset "Formula" begin
+    @test promote_type(Codegen.Formula, Int) === Codegen.Formula
+    @test promote_type(Int, Codegen.Formula) === Codegen.Formula
+    @test promote_type(Codegen.Formula, Bool) === Codegen.Formula
+    @test promote_type(Bool, Codegen.Formula) === Codegen.Formula
+end
+
 p2(x, y=0.0) = (float(x), float(y))
 p3(x, y=0, z=0) = (float(x), float(y), float(z))
 
