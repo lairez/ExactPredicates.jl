@@ -98,8 +98,7 @@ end
 
 zero(::Type{Formula}) = convert(Formula, 0)
 
-promote_rule(::Type{T}, ::Type{Formula}) where {T <: Integer} = Formula
-promote_rule(::Type{Bool}, ::Type{Formula}) = Formula # method ambiguity
+promote_rule(::Type{Formula}, ::Type{T}) where {T <: Integer} = Formula
 
 
 function group!(args...)
